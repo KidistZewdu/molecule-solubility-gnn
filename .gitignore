@@ -1,0 +1,9 @@
+github-upload/runs/
+github-upload/molecule_app/.dart_tool/
+github-upload/molecule_app/build/
+github-upload/molecule_app/android/.gradle/
+github-upload/molecule_app/android/local.properties
+github-upload/molecule_app/android/app/src/main/java/
+__pycache__/
+*.pyc
+.venv/

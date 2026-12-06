@@ -56,6 +56,7 @@ The code and other files are inside the [`github-upload`](github-upload) folder:
 - `molecule_app/` — Flutter Android app
 - `prediction_server.py` — local prediction server
 - `training_notebook.ipynb` — training and evaluation notebook
+- `train_esol.py` — command-line training and evaluation, with separate output folders for new runs
 - `results/` — experiment details and data split
 
 See the README inside `github-upload` for setup instructions. The original

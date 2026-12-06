@@ -11,11 +11,25 @@ Dataset: [DeepChem MoleculeNet / ESOL documentation](https://deepchem.readthedoc
 ## What is included
 
 - `training_notebook.ipynb`: original experiment notebook, with outputs removed. It contains original machine-specific `E:\EGraph_ML_Project` paths and setup cells and needs adaptation to retrain elsewhere; cells that start servers or install packages should be reviewed before running.
+- `train_esol.py`: a portable command-line version of the original scaffold-split training and evaluation workflow. New outputs go into `runs/`, leaving the provided checkpoints untouched.
 - `data/esol.csv`: input dataset.
 - `models/`: trained PyTorch model checkpoints.
 - `prediction_server.py`: local Python inference server.
 - `molecule_app/`: Flutter Android application.
 - `results/experiment_results.json`: split indices, model versions and metrics.
+
+## Repeat the experiment
+
+From this directory, install the dependencies in a virtual environment, then run:
+
+```text
+python -m pip install -r requirements.txt
+python train_esol.py
+```
+
+Each run writes new checkpoints, split indices, and evaluation metrics to its own folder under `runs/`. It trains on the training split, chooses checkpoints using validation RMSE, then evaluates the selected model on the held-out test split. For a quick pipeline check, run `python train_esol.py --baseline-epochs 1 --epochs 1`; results from this short run are not comparable to the full experiment. Retraining can produce different results depending on software and hardware. The reported metrics above are from the original saved experiment, not a new training run.
+
+The command-line workflow was prepared from the original notebook and still needs to be run and verified in an environment with the required Python packages.
 
 ## Run the local model server
 
