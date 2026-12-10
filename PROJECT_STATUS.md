@@ -4,11 +4,11 @@ Updated 10 December 2026
 
 ## Offline Android app
 
-We built Molecule Solubility v1.8 to estimate how much a molecule dissolves in water. The installed app works offline with the USB cable unplugged. We can search the library or enter a SMILES string, compare a prediction with a reported measurement when available, and browse similar training molecules.
+I built Molecule Solubility v1.8 to estimate how much a molecule dissolves in water. The installed app works offline with the USB cable unplugged. The app supports library search and SMILES input. It can show a reported measurement alongside the prediction when one is available and display similar training molecules.
 
 ## Model, data and test results
 
-We trained a three-layer GINE graph neural network that uses atoms, bonds and calculated molecular properties to predict log solubility in log₁₀(mol/L). Our two training datasets supplied 6,870 records, including 902 from ESOL and 5,968 from AqSolDB. We used 859 validation records to choose the model checkpoint. The six test sets contain 3,545 distinct held-out molecules by molecular connectivity.
+I trained a three-layer GINE graph neural network that uses atoms, bonds and calculated molecular properties to predict log solubility in log₁₀(mol/L). The two training datasets supplied 6,870 records, including 902 from ESOL and 5,968 from AqSolDB. I used 859 validation records to choose the model checkpoint. The six test sets contain 3,545 distinct held-out molecules by molecular connectivity.
 
 | Test set | Molecules | GNN RMSE | GNN R² | Extra Trees RMSE |
 | --- | ---: | ---: | ---: | ---: |
@@ -19,15 +19,12 @@ We trained a three-layer GINE graph neural network that uses atoms, bonds and ca
 | Ulrich | 733 | 1.045 | 0.711 | — |
 | SOMAS | 115 | 1.791 | 0.335 | — |
 
-Solubility is a continuous value, so we use regression scores. RMSE is measured in log solubility units. Extra Trees achieved lower RMSE in all three matched comparisons. Dashes indicate panels without a matched baseline in the app report.
+Solubility is a continuous value, so the evaluation uses regression scores. RMSE is measured in log solubility units. Extra Trees achieved lower RMSE in all three matched comparisons. Dashes indicate panels without a matched baseline in the app report.
 
 ## Temperature and pH
 
-We tested a simple temperature correction at 30°C, 35°C and 40°C on 40 held-out molecules. RMSE decreased from 1.323 to 1.268 log units on this cohort, about 4%. We plan to validate the correction on more measurements and collect solubility data with recorded pH. The current app uses molecular structure as its input.
+I tested a simple temperature correction at 30°C, 35°C and 40°C on 40 held-out molecules. RMSE decreased from 1.323 to 1.268 log units on this cohort, about 4%. The next step is to validate the correction on more measurements and collect solubility data with recorded pH. The current app uses molecular structure as its input.
 
-## Group presentation
-
-We prepared slides covering our model, datasets, test scores and offline demo, with likely teacher questions and answers.
 
 ## Earlier report from 7 December 2026
 
