@@ -1,67 +1,28 @@
-# Molecular Solubility Prediction Using Graph Neural Networks
+# Molecular Solubility Prediction Using GINE
 
-This project uses machine learning and molecular graphs to estimate how
-soluble a molecule is in water. An Android app lets users enter a molecular
-structure and view a prediction from the trained model.
+I built an Android app that estimates how much of a molecule dissolves in water. It accepts a molecular structure in SMILES format (for example, `CCO` for ethanol) and predicts aqueous solubility in **log₁₀(mol/L)**.
 
 ## How it works
 
-A molecule is represented as a graph:
+RDKit converts the structure into a graph. Atoms are nodes and chemical bonds are edges. A three-layer **Graph Isomorphism Network with Edge Features (GINE)** learns from the atoms and their bonds. It combines the resulting graph information with calculated molecular properties to make one prediction.
 
-- **Nodes** represent atoms.
-- **Edges** represent chemical bonds.
-- A graph neural network learns from atom and bond features to predict
-  the molecule's measured log solubility.
+## Data and evaluation
 
-## Dataset
+I trained the offline model on **6,870 records** from two datasets, with 902 from [ESOL (MoleculeNet)](https://deepchem.readthedocs.io/en/latest/api_reference/moleculenet.html) and 5,968 from AqSolDB. I used 859 validation records to choose the checkpoint. The evaluation covers **3,545 distinct held-out molecules** across six test sets, with no connectivity shared with the training set.
 
-The project uses the **ESOL** dataset from the
-[MoleculeNet collection](https://deepchem.readthedocs.io/en/latest/api_reference/moleculenet.html).
-It contains 1,128 molecules.
+On the external **Ulrich** test set of **733 molecules**, the GINE model reached **RMSE 1.045** and **MAE 0.764** log units, with **R² 0.711**. On the three sets with a matched Extra Trees comparison, Extra Trees had lower RMSE. See [Project status](PROJECT_STATUS.md#model-data-and-test-results) for all six scores and the baseline comparison.
 
-Molecules were divided into training, validation, and test sets by molecular
-scaffold:
+## Offline Android app
 
-- Training: 902 molecules
-- Validation: 113 molecules
-- Test: 113 molecules
+The Flutter app bundles RDKit and the trained GINE model. After installing v1.8, I can run predictions in airplane mode with the USB cable unplugged.
 
-## Model results
+1. Search **Browse molecules** or paste a SMILES string.
+2. Tap **Predict solubility** to see the estimate. The app also shows a reported value and the error when a measurement is available in the library.
+3. Use **Unseen** to browse held-out examples or **Model results** to review the test scores.
 
-The final model is a three-layer Graph Isomorphism Network with Edge features
-(GINE). Results on the held-out test set were:
+The model uses molecular structure as its input. Temperature and pH are future work. A small temperature study and its results are documented in [Project status](PROJECT_STATUS.md#temperature-and-ph).
 
-- **RMSE:** 1.229
-- **MAE:** 0.960
-- **R²:** 0.680
+## Repository contents
 
-Solubility predictions are expressed in **log10(mol/L)**. These results are
-from one dataset split and do not guarantee the same performance on every
-molecule.
-
-## Android app
-
-The Flutter app accepts a molecule in SMILES format and displays the model's
-prediction. For example, `CCO` represents ethanol.
-
-The current prototype uses a USB connection to a laptop running the Python
-prediction server. The model runs on the laptop.
-
-## Project files
-
-The code and other files are inside the [`github-upload`](github-upload) folder:
-
-- `data/` — ESOL dataset
-- `models/` — saved trained models
-- `molecule_app/` — Flutter Android app
-- `prediction_server.py` — local prediction server
-- `training_notebook.ipynb` — training and evaluation notebook
-- `results/` — experiment details and data split
-
-See the README inside `github-upload` for setup instructions. The original
-notebook contains machine-specific paths that need adjustment on another PC.
-
-## Note
-
-This is an educational project. Predictions are model estimates, not
-laboratory measurements.
+- [Original project files](github-upload) include the ESOL notebook, model files, experiment results and the earlier server-based Flutter prototype.
+- [Project status](PROJECT_STATUS.md) describes the offline v1.8 build and the latest evaluation. The v1.8 APK is distributed separately from the original prototype files.
