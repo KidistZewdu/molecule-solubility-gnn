@@ -1,5 +1,9 @@
 # Molecular Solubility Prediction Using GINE
 
+[**Watch the demo (MP4)**](https://raw.githubusercontent.com/KidistZewdu/project-demos/main/videos/molecule-solubility-gnn.mp4) · [How it works](#how-it-works) · [Model evaluation](#data-and-evaluation) · [Android app](#offline-android-app)
+
+[![Molecular graph of ethanol showing the carbon, oxygen and hydrogen atoms in CCO](docs/preview.png)](https://raw.githubusercontent.com/KidistZewdu/project-demos/main/videos/molecule-solubility-gnn.mp4)
+
 I built an Android app that estimates how much of a molecule dissolves in water. It accepts a molecular structure in SMILES format (for example, `CCO` for ethanol) and predicts aqueous solubility in **log₁₀(mol/L)**.
 
 ## How it works
